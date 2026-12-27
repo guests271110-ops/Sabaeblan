@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Савы 💀</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(circle,#390000,#090000 75%);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+.card{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:650px;
+  padding:40px 20px;
+  text-align:center;
+  background:#120000eF;
+  border:2px solid #ff1717;
+  border-radius:20px;
+  box-shadow:0 0 25px #ff0000, inset 0 0 25px #5b0000;
+}
+.slide{display:none;animation:appear .6s ease}
+.slide.active{display:block}
+h1{
+  color:#ff2929;
+  font-size:clamp(30px,8vw,54px);
+  text-shadow:0 0 12px red,0 0 30px #a00000;
+  animation:shake 1.5s infinite;
+}
+p{
+  font-size:clamp(19px,4vw,25px);
+  line-height:1.5;
+  color:#ffdada;
+  text-shadow:0 0 8px #b00000;
+}
+.emoji{font-size:65px}
+button{
+  margin:10px 5px;
+  padding:13px 23px;
+  border:1px solid #ff4545;
+  border-radius:30px;
+  background:linear-gradient(135deg,#750000,#ed1010);
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 0 15px red;
+}
+button:hover{transform:scale(1.06)}
+.controls{margin-top:20px}
+#counter{color:#ff7777;font-size:14px}
+.particle{
+  position:fixed;
+  bottom:-30px;
+  z-index:1;
+  pointer-events:none;
+  animation:float 4s linear forwards;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px) scale(.9)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes shake{
+  0%,90%,100%{transform:rotate(0)}
+  92%{transform:rotate(-2deg)}
+  96%{transform:rotate(2deg)}
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <section class="slide active">
+    <div class="emoji">💀😂</div>
+    <h1>САВА!</h1>
+    <p><b>ПОШЁЛ НАХУЙ!</b></p>
+    <p>НИХУЯ ТЕБЕ НЕ СКИНУ 😂</p>
+  </section>
+
+  <section class="slide">
+    <div class="emoji">🤡</div>
+    <h1>СОСУНОК!</h1>
+    <p><b>Не выпендривайся, Сава.</b></p>
+    <p>Тебе тут ничего не светит 💀</p>
+  </section>
+
+  <section class="slide">
+    <div class="emoji">🔥</div>
+    <h1>САВА!</h1>
+    <p><b>ПРИЕЗЖАЙ В СЕВАСТОПОЛЬ!</b></p>
+    <p>Там и продолжим этот разговор 😂</p>
+    <div class="emoji">💀❤️</div>
+  </section>
+
+  <div class="controls">
+    <button onclick="previous()">← Назад</button>
+    <button onclick="next()">Дальше →</button>
+    <button onclick="restart()">Сначала ↻</button>
+  </div>
+
+  <div id="counter">Слайд 1 / 3</div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll(".slide");
+
+function showSlide(){
+  slides.forEach((s,i)=>{
+    s.classList.toggle("active",i===current);
+  });
+  document.getElementById("counter").textContent=
+    "Слайд "+(current+1)+" / 3";
+  effects();
+}
+
+function next(){
+  if(current<2)current++;
+  else current=0;
+  showSlide();
+}
+
+function previous(){
+  if(current>0)current--;
+  else current=2;
+  showSlide();
+}
+
+function restart(){
+  current=0;
+  showSlide();
+}
+
+function effects(){
+  for(let i=0;i<15;i++){
+    const p=document.createElement("div");
+    p.className="particle";
+    p.textContent=["💀","🔥","😂","❤️"][Math.floor(Math.random()*4)];
+    p.style.left=Math.random()*100+"vw";
+    p.style.fontSize=(20+Math.random()*25)+"px";
+    p.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+  }
+}
+
+showSlide();
+</script>
+</body>
+</html>
